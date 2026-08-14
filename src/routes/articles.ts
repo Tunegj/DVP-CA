@@ -23,11 +23,37 @@ articlesRouter.get("/", async (_req, res) => {
 });
 
 articlesRouter.post("/", authenticateToken, async (req, res) => {
-  const { title, body, category } = req.body;
+  const { title, body, category } = req.body ?? {};
 
-  if (!title || !body || !category) {
+  if (
+    typeof title !== "string" ||
+    typeof body !== "string" ||
+    typeof category !== "string"
+  ) {
     return res.status(400).json({
       message: "Title, body, and category are required.",
+    });
+  }
+
+  const trimmedTitle = title.trim();
+  const trimmedBody = body.trim();
+  const trimmedCategory = category.trim();
+
+  if (!trimmedTitle || !trimmedBody || !trimmedCategory) {
+    return res.status(400).json({
+      message: "Title, content and category are required.",
+    });
+  }
+
+  if (trimmedTitle.length > 255) {
+    return res.status(400).json({
+      message: "Title cannot exceed 255 characters.",
+    });
+  }
+
+  if (trimmedCategory.length > 100) {
+    return res.status(400).json({
+      message: "Category cannot exceed 100 characters.",
     });
   }
 
@@ -42,7 +68,7 @@ articlesRouter.post("/", authenticateToken, async (req, res) => {
   try {
     await db.execute(
       "INSERT INTO articles (title, body, category, submitted_by) VALUES (?, ?, ?, ?)",
-      [title, body, category, userId],
+      [trimmedTitle, trimmedBody, trimmedCategory, userId],
     );
 
     res.status(201).json({

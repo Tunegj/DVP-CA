@@ -13,11 +13,33 @@ interface UserRow extends RowDataPacket {
 }
 
 authRouter.post("/register", async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body ?? {};
 
-  if (!email || !password) {
+  if (typeof email !== "string" || typeof password !== "string") {
     return res.status(400).json({
       message: "Email and password are required.",
+    });
+  }
+
+  const trimmedEmail = email.trim();
+
+  if (!trimmedEmail || !password.trim()) {
+    return res.status(400).json({
+      message: "Email and password are required.",
+    });
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(trimmedEmail)) {
+    return res.status(400).json({
+      message: "Please provide a valid email address.",
+    });
+  }
+
+  if (password.length < 8) {
+    return res.status(400).json({
+      message: "Password must be at least 8 characters long.",
     });
   }
 
@@ -25,7 +47,7 @@ authRouter.post("/register", async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 10);
 
     await db.execute("INSERT INTO users (email, password_hash) VALUES (?, ?)", [
-      email,
+      trimmedEmail,
       passwordHash,
     ]);
 
@@ -53,18 +75,34 @@ authRouter.post("/register", async (req, res) => {
 });
 
 authRouter.post("/login", async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body ?? {};
 
-  if (!email || !password) {
+  if (typeof email !== "string" || typeof password !== "string") {
     return res.status(400).json({
       message: "Email and password are required.",
+    });
+  }
+
+  const trimmedEmail = email.trim();
+
+  if (!trimmedEmail || !password.trim()) {
+    return res.status(400).json({
+      message: "Email and password are required.",
+    });
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(trimmedEmail)) {
+    return res.status(400).json({
+      message: "Please provide a valid email address.",
     });
   }
 
   try {
     const [rows] = await db.execute<UserRow[]>(
       "SELECT id, email, password_hash FROM users WHERE email = ?",
-      [email],
+      [trimmedEmail],
     );
 
     const user = rows[0];

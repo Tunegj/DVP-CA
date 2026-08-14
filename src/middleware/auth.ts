@@ -6,12 +6,20 @@ interface AuthTokenPayload extends JwtPayload {
   email: string;
 }
 
-export interface AuthenticatedRequest extends Request {
+export type AuthenticatedRequest = Request & {
   user?: AuthTokenPayload;
-}
+};
 
+/**
+ * Middleware function to authenticate a JWT token from the Authorization header.
+ * If the token is valid, it attaches the decoded payload to the request object.
+ * If the token is invalid or missing, it responds with a 401 Unauthorized status.
+ * @param req - The Express request object.
+ * @param res - The Express response object.
+ * @param next - The next middleware function in the stack.
+ */
 export function authenticateToken(
-  req: Request,
+  req: AuthenticatedRequest,
   res: Response,
   next: NextFunction,
 ): void {
@@ -24,9 +32,9 @@ export function authenticateToken(
     return;
   }
 
-  const token = authHeader.split(" ")[1];
+  const [scheme, token] = authHeader.split(" ");
 
-  if (!token) {
+  if (scheme !== "Bearer" || !token) {
     res.status(401).json({
       message: "Authentication required.",
     });
