@@ -3,6 +3,8 @@ import "dotenv/config";
 import process from "process";
 import { db } from "./db.js";
 import { authRouter } from "./routes/auth.js";
+import { authenticateToken } from "./middleware/auth.js";
+import { articlesRouter } from "./routes/articles.js";
 
 const app = express();
 
@@ -16,6 +18,14 @@ app.get("/", (_req, res) => {
     message: "News API is running!",
   });
 });
+
+app.get("/protected", authenticateToken, (_req, res) => {
+  res.status(200).json({
+    message: "Access granted to protected route.",
+  });
+});
+
+app.use("/articles", articlesRouter);
 
 async function testDatabaseConnection(): Promise<void> {
   try {
