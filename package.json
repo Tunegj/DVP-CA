@@ -1,8 +1,8 @@
 {
   "name": "dvp-ca",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": " CA for DVP",
+  "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
@@ -13,7 +13,7 @@
     "url": "git+https://github.com/Tunegj/DVP-CA.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Tone Gjerde",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.2.0",
     "tsx": "^4.23.12",
