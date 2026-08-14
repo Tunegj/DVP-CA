@@ -1,7 +1,7 @@
 {
   "name": "dvp-ca",
   "version": "1.0.0",
-  "description": " CA for DVP",
+  "description": "CA for DVP",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
