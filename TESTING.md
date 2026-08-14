@@ -16,17 +16,42 @@
 
 ### Registration Tests
 
-![Successful registration](docs/testing/register-success.png)
-![Duplicate email error](docs/testing/register-duplicate.png)
-![Invalid email error](docs/testing/register-validation.png)
+#### Successful Registration
+
+![Successful registration returning 201 Created](docs/testing/register-success.png)
+
+#### Duplicate Email
+
+![Duplicate email returning 409 Conflict](docs/testing/register-duplicate.png)
+
+#### Registration Validation
+
+![Invalid email returning 400 Bad Request](docs/testing/register-validation.png)
 
 ### Login Tests
 
-![Successful login](docs/testing/login-success.png)
-![Invalid credentials error](docs/testing/login-invalid.png)
+#### Successful Login
+
+![Successful login returning JWT](docs/testing/login-success.png)
+
+#### Invalid Credentials
+
+![Invalid credentials returning 401 unauthorized](docs/testing/login-invalid.png)
 
 ### Article Tests
 
-![Articles list](docs/testing/articles-public.png)
-![Unauthorized article creation](docs/testing/articles-unauthorized.png)
-![Successful article creation](docs/testing/articles-success.png)
+#### Public Articles Retrieval
+
+![Public GET articles request returning 200 OK](docs/testing/articles-public.png)
+
+#### Unauthorized Article Creation
+
+![Article creation without JWT returning 401 Unauthorized](docs/testing/articles-unauthorized.png)
+
+#### Successful Article Creation
+
+![Authenticated article creation returning 201 Created](docs/testing/article-created.png)
+
+#### Article Validation
+
+![Invalid article data returning 400 Bad Request](docs/testing/article-validation.png)
